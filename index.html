@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, precise engineering portfolio
+   IDEA a scientific plate: a simulation grid with a source radiating through it
+   PICTURE a Yee-style grid band with wavefronts spreading from a point source
+   COLOUR white ground, ink #10131a, carmine #c1121f accent, prussian #0b4f8a support
+   TYPE Literata display + Literata text
+   LAYOUT name and contact across the top, grid band beneath, two project plates, then the resume */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--soft:light-dark(#4a5060,#a9afbd);--line:light-dark(#dfe2e8,#262b35);--panel:light-dark(#f6f7f9,#151a22);--car:light-dark(#c1121f,#ff5a63);--pru:light-dark(#0b4f8a,#6fb2ee)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--pru)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{padding-top:clamp(28px,5vw,64px);padding-bottom:20px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+.role{font-size:19px;color:var(--soft);margin:10px 0 0}
+.contact{font-size:15px;line-height:1.7;color:var(--soft);text-align:right}
+.contact b{color:var(--ink);font-weight:600}
+.fig{position:relative;height:clamp(200px,26vw,300px);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{font-size:13.5px;color:var(--soft);margin:8px 0 0}
+h2{font-size:30px;line-height:1.1;letter-spacing:-.01em;margin:0 0 18px;font-weight:700}
+section{padding-top:clamp(32px,5vw,60px)}
+.plates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.plate{border:1px solid var(--line);background:var(--panel);padding:24px 24px 20px;display:flex;flex-direction:column}
+.plate h3{font-size:22px;line-height:1.2;margin:0 0 4px;font-weight:700}
+.meta{font-size:14.5px;color:var(--soft);margin:0 0 14px}
+.tag{display:inline-block;font-size:13.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--car);color:var(--car);margin-right:6px}
+.tag.p{border-color:var(--pru);color:var(--pru)}
+.plate p{margin:0 0 12px}
+.plate ul{margin:0 0 12px;padding-left:20px}
+.plate li{margin-bottom:6px}
+.k{font-weight:600}
+.status{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px}
+.blk{padding-bottom:18px}
+.blk h4{font-size:15px;font-weight:600;color:var(--car);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.item{margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
+.row .t{font-weight:600}
+.row .d{color:var(--soft);font-size:14.5px;white-space:nowrap}
+.sub{color:var(--soft);font-size:15px}
+.item ul{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+.item li{margin-bottom:4px}
+.plain{font-size:15.5px;margin:0}
+.full{grid-column:1/-1}
+footer{padding:40px 0 48px;color:var(--soft);font-size:14px}
+@media(max-width:760px){.plates,.cv{grid-template-columns:minmax(0,1fr)}header{grid-template-columns:minmax(0,1fr)}.contact{text-align:left}}
+@media(prefers-reduced-motion:reduce){.wave{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Your Name</h1>
+    <p class="role">Electrical engineering, University of Colorado Boulder. Computational electromagnetics and photonics.</p>
+  </div>
+  <div class="contact">
+    <b>you@colorado.edu</b><br>
+    B.S. Electrical Engineering, May 2027<br>
+    Minor in Mathematics
+  </div>
+</header>
+
+<div class="fig" id="fig" aria-label="A simulation grid with wavefronts spreading from a point source"><svg id="grid"></svg></div>
+<p class="cap">A point source radiating through a finite-difference grid, the setting for my FDTD research.</p>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="plates">
+    <article class="plate">
+      <h3>Food ripeness monitor</h3>
+      <p class="meta"><span class="tag">Senior capstone</span><span class="tag p">Team project</span></p>
+      <p>A device that monitors produce and predicts its ripeness from the types and amounts of gas it releases as it ripens.</p>
+      <p class="k">My role</p>
+      <ul>
+        <li>Microcontroller side of the system: reading the gas sensors and sending their data back to the server.</li>
+        <li>Making that data link accurate and robust, so readings arrive intact from every sensor.</li>
+      </ul>
+      <p class="status"><span class="k">Status:</span> the system auto-ventilates its chamber with a vacuum pump and sends sensor data back to the server.</p>
+    </article>
+    <article class="plate">
+      <h3>Source normalization in FDTD simulations</h3>
+      <p class="meta"><span class="tag">Research</span><span class="tag p">Accepted, 2027 USNC-URSI NRSM</span></p>
+      <p>Finite-difference time-domain (FDTD) simulations place sources on a discrete grid, but the textbook normalization assumes continuous space.</p>
+      <p class="k">What I did</p>
+      <ul>
+        <li>Derived an exact analytic solution for a current-sheet source and used it to validate FDTD source implementations.</li>
+        <li>Derived a cell-size-dependent normalization for the discrete Green's function: about 6% smaller than the continuous value in 2D and 7% in 3D at 10 cells per wavelength.</li>
+        <li>Tested it as a correction factor against near-field simulations and a near-to-far-field transform, and ruled that use out.</li>
+      </ul>
+      <p class="status"><span class="k">Status:</span> developing the constant as part of a subcell source model; journal paper planned.</p>
+    </article>
+  </div>
+</section>
+
+<section id="resume">
+  <h2>Resume</h2>
+  <div class="cv">
+    <div>
+      <div class="blk">
+        <h4>Education</h4>
+        <div class="item"><div class="row"><span class="t">University of Colorado Boulder</span><span class="d">Expected May 2027</span></div>
+          <div class="sub">B.S. Electrical Engineering, Minor in Mathematics. GPA 3.85/4.00</div></div>
+        <div class="item"><div class="row"><span class="t">Front Range Community College</span><span class="d">May 2024</span></div>
+          <div class="sub">A.S. General Engineering, Longmont, Colorado. GPA 4.00/4.00</div></div>
+      </div>
+      <div class="blk">
+        <h4>Research experience</h4>
+        <div class="item"><div class="row"><span class="t">Undergraduate Research Assistant</span><span class="d">Aug 2025 – present</span></div>
+          <div class="sub">High-Speed Digital Engineering Research Group, CU Boulder. Advisor: Prof. Melinda Piket-May</div>
+          <ul>
+            <li>Electromagnetic and circuit simulations of signal propagation in high-speed systems.</li>
+            <li>Automated simulation workflows across multiple design scenarios.</li>
+            <li>FDTD source and Green's function research; conference paper accepted.</li>
+          </ul></div>
+        <div class="item"><div class="row"><span class="t">Fusion Energy Research Intern</span><span class="d">May 2026 – present</span></div>
+          <div class="sub">DOE Inertial Fusion Energy Summer Undergraduate Research Experience (IFE-SURE). Mentor: Dr. Yuan Shi</div>
+          <ul>
+            <li>Built a pipeline coupling FLASH fluid simulations to EPOCH particle simulations to study crossed-beam energy transfer in magnetized plasmas.</li>
+            <li>Constructed magnetized-plasma initial conditions consistent with Ampère's law; set up beam focusing with Gaussian-beam optics.</li>
+            <li>Presented at the undergraduate research symposium in Washington, D.C.</li>
+          </ul></div>
+      </div>
+    </div>
+    <div>
+      <div class="blk">
+        <h4>Papers and presentations</h4>
+        <div class="item"><p class="plain">M. Beltran, Your Name, J. Ulmer, M. Piket-May, M. Hadi, "Revisiting the 1/4π constant in unbounded discrete-space FDTD Green's functions," 2027 USNC-URSI National Radio Science Meeting, Boulder, CO (accepted).</p></div>
+        <div class="item"><p class="plain">Your Name, "Computational Plasma Fusion Energy Simulations," Undergraduate Research Symposium, Washington, D.C., 2026.</p></div>
+      </div>
+      <div class="blk">
+        <h4>Relevant coursework</h4>
+        <p class="plain">Computational Electromagnetics for SI/PI*, Solid-State Physics*, Fourier Optics* (in progress), Electromagnetic Fields and Waves, Complex Variables, Linear Systems, Linear Control Systems (in progress), Optics Laboratory. <span class="sub">*graduate level</span></p>
+      </div>
+      <div class="blk">
+        <h4>Technical skills</h4>
+        <p class="plain"><span class="k">Programming:</span> Python, C, C++, Linux, LaTeX<br><span class="k">Simulation and tools:</span> MATLAB, XFDTD, Ansys Electronics Desktop / HFSS, FLASH, EPOCH</p>
+      </div>
+      <div class="blk">
+        <h4>Honors</h4>
+        <p class="plain">Transfer Excellence Scholarship, CU Boulder<br>Anschutz Family Foundation Scholarship, 2023<br>Dean's List, Front Range Community College, 2022–2024<br>Phi Theta Kappa Honor Society</p>
+      </div>
+      <div class="blk">
+        <h4>Beyond the classroom</h4>
+        <p class="plain">Peer tutor in calculus, physics, and chemistry at Front Range (about two dozen students). Research mentor to an undergraduate in my group. Cooking, baking, and hiking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Contact: you@colorado.edu</footer>
+</div>
+
+<script>
+{
+  const s=document.getElementById('grid');
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight;
+    if(!W||!H)return;
+    const c=W<520?18:26;
+    const cx=W*0.62,cy=H*0.52;
+    let g='';
+    for(let x=(cx%c);x<W;x+=c)g+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="var(--line)" stroke-width="1"/>`;
+    for(let y=(cy%c);y<H;y+=c)g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`;
+    const n=7,max=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy));
+    let w='';
+    for(let i=1;i<=n;i++){
+      const r=i*max/n;
+      const op=(1-i/(n+1)).toFixed(2);
+      w+=`<circle class="wave" cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="var(--pru)" stroke-width="${i%2?2.2:1}" opacity="${op}" style="transform-origin:${cx}px ${cy}px;animation:pulse 6s ${(-i*6/n).toFixed(2)}s linear infinite"/>`;
+    }
+    const src=`<rect x="${cx-c/2}" y="${cy-c/2}" width="${c}" height="${c}" fill="var(--car)"/><circle cx="${cx}" cy="${cy}" r="${c*0.9}" fill="none" stroke="var(--car)" stroke-width="2"/>`;
+    const lx=Math.min(cx+c*1.4,W-150),ly=Math.max(cy-c*2.2,18);
+    const lab=W<520?'':`<text x="${lx}" y="${ly}" font-size="14" fill="var(--car)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">source cell</text>`;
+    s.innerHTML=`<style>@keyframes pulse{from{transform:scale(.86)}to{transform:scale(1)}}</style>`+g+w+src+lab;
+  };
+  const ro=new ResizeObserver(draw);
+  ro.observe(s);
+}
+</script>
+</body>
+</html>
